@@ -1,12 +1,12 @@
 // Hämta cards från localStorage
 let cards = JSON.parse(localStorage.getItem("cards")) || [];
 
-// Lägg till nytt kort
+// Funktion: Lägg till nytt kort
 function laggTillKort(status) {
-    const titel = prompt("Korttitel:");
-    const beskrivning = prompt("Kortbeskrivning:");
+    const titel = prompt("Ange kortets titel:");
+    const beskrivning = prompt("Ange kortets beskrivning:");
 
-    if (!titel) return; // Avbryt om inget namn
+    if (!titel) return; // Avbryt om inget namn skrivs
 
     const kort = {
         id: Date.now(),
@@ -19,19 +19,19 @@ function laggTillKort(status) {
     sparaOchRendera();
 }
 
-// Ta bort kort
+// Funktion: Ta bort kort
 function taBortKort(id) {
     cards = cards.filter(kort => kort.id != id);
     sparaOchRendera();
 }
 
-// Spara i localStorage och rendera
+// Funktion: Spara i localStorage och rendera
 function sparaOchRendera() {
     localStorage.setItem("cards", JSON.stringify(cards));
     rendera();
 }
 
-// Lägg till drag-funktionalitet
+// Funktion: Lägg till drag-funktionalitet
 function laggTillDrag(div, kort) {
     div.addEventListener("dragstart", () => {
         div.classList.add("dragging");
@@ -43,7 +43,7 @@ function laggTillDrag(div, kort) {
     });
 }
 
-// Rendera alla kort
+// Funktion: Rendera alla kort
 function rendera() {
     document.querySelectorAll(".cards").forEach(c => c.innerHTML = "");
 
@@ -63,7 +63,7 @@ function rendera() {
     });
 }
 
-// Setup för drag & drop
+// Funktion: Setup för drag & drop
 document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll(".cards").forEach(column => {
 
